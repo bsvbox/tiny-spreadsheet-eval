@@ -41,6 +41,6 @@ DATE:G(3,3,a=>{const p=[];for(const g of a){const x=wn(g);if(Y(x))return x;p.pus
 YEAR:G(1,1,a=>pt(a,0)),MONTH:G(1,1,a=>pt(a,1)),DAY:G(1,1,a=>pt(a,2))};
 function ev(n){switch(n[0]){case 0:return n[1];case 1:return cv(n[1],n[2]);case 2:return E[1];case 3:return E[3];case 4:{const v=ev(n[2]);if(n[1]=='+')return v;const x=tn(v);return Y(x)?x:x==0?0:-x}case 5:{const x=tn(ev(n[1]));return Y(x)?x:x/100}case 6:{const f=FN[n[1]];return f==undefined?E[3]:f(n[2])}case 7:return bi(n[1],ev(n[2]),ev(n[3]))}}
 function bi(op,a,b){if(op=='&'){const s=tx(a),t=tx(b);return Y(s)?s:Y(t)?t:s+t}if('+-*/^'.includes(op)){const x=tn(a);if(Y(x))return x;const y=tn(b);if(Y(y))return y;if(op=='/')return y==0?E[0]:fi(x/y);if(op=='^'){if(x==0)return y==0?E[5]:y<0?E[0]:0;const p=Math.pow(x,y);return Number.isNaN(p)?E[5]:fi(p)}return fi(op=='+'?x+y:op=='-'?x-y:x*y)}if(Y(a))return a;if(Y(b))return b;const o=od(a,b);return{'=':o==0,'<>':o!=0,'<':o<0,'>':o>0,'<=':o<=0,'>=':o>=0}[op]}
-const fm=v=>Y(v)?v.e:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):v==null?'0':String(v);
+const fm=v=>Y(v)?v.e:typeof v=='boolean'?(v?'TRUE':'FALSE'):typeof v=='string'?JSON.stringify(v):String(v??0);
 return fs.map(x=>x.ref+'\t'+fm(cv(x.c,x.r))+'\n').join('')}
 for(const id of fs.readdirSync(I)){const a=I+'/'+id,b=O+'/'+id;fs.mkdirSync(b,{recursive:true});fs.writeFileSync(b+'/values.txt',U(fs.readFileSync(a+'/workbook.txt','utf8')))}
