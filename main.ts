@@ -13,7 +13,7 @@ for(const f of fs){const sn=new Set([f]),st=[...dp.get(f)];while(st.length){cons
 const fi=x=>Number.isFinite(x)?x:E[5];
 const cv=(c,r)=>{const x=mp.get(r*32+c);if(!x)return null;if(!x.formula)return x.value;if(ci.has(x))return E[6];if(x.value==undefined)x.value=ev(x.ast)??0;return x.value};
 const tn=v=>{if(typeof v=='number')return v;if(v==null)return 0;if(Y(v))return v;if(typeof v=='boolean')return v?1:0;const m=N.exec(v);return m==null?E[1]:m[2]=='%'?+m[1]/100:+m[1]};
-const tx=v=>typeof v=='string'?v:v==null?'':Y(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):String(Number(v.toPrecision(15)));
+const tx=v=>typeof v=='string'?v:v==null?'':Y(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):String(+v.toPrecision(15));
 const tb=v=>typeof v=='boolean'?v:Y(v)?v:v==null?false:typeof v=='number'?v!==0:(v=v.toUpperCase())=='TRUE'?true:v=='FALSE'?false:E[1];
 const rk=v=>typeof v=='number'?0:typeof v=='string'?1:2;
 const od=(a,b)=>{if(a==null)a=typeof b=='number'?0:typeof b=='string'?'':false;if(b==null)b=typeof a=='number'?0:typeof a=='string'?'':false;const x=rk(a),y=rk(b);if(x!==y)return x-y;if(x==1){const p=a.toLowerCase(),q=b.toLowerCase();return p<q?-1:p>q?1:0}return a-b};
