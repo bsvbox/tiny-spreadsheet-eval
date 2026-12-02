@@ -11,7 +11,7 @@ for(const f of fs){const o=new Set();for(const n of f.refs){if(n[0]==1){const g=
 const ci=new Set();
 for(const f of fs){const sn=new Set([f]),st=[...dp.get(f)];while(st.length){const g=st.pop();if(g==f){ci.add(f);break}if(sn.has(g))continue;sn.add(g);st.push(...dp.get(g))}}
 const fi=x=>Number.isFinite(x)?x:E[5];
-const cv=(c,r)=>{const x=mp.get(r*32+c);if(!x)return null;if(!x.formula)return x.value;if(ci.has(x))return E[6];x.value??=ev(x.ast)??0;return x.value};
+const cv=(c,r)=>{const x=mp.get(r*32+c);if(!x)return null;if(!x.formula)return x.value;return ci.has(x)?E[6]:x.value??=ev(x.ast)??0};
 const tn=v=>{if(typeof v=='number')return v;if(v==null)return 0;if(Y(v))return v;if(typeof v=='boolean')return v?1:0;const m=N.exec(v);return m==null?E[1]:m[2]=='%'?+m[1]/100:+m[1]};
 const tx=v=>typeof v=='string'?v:v==null?'':Y(v)?v:typeof v=='boolean'?(v?'TRUE':'FALSE'):String(+v.toPrecision(15));
 const tb=v=>typeof v=='boolean'?v:Y(v)?v:v==null?false:typeof v=='number'?v!==0:(v=v.toUpperCase())=='TRUE'?true:v=='FALSE'?false:E[1];
